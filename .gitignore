@@ -1,0 +1,26 @@
+﻿# 媒体与缓存
+*.mp4
+*.wav
+*.mp3
+*.webm
+browse/
+douyin/
+downloads/
+napcat*/
+__pycache__/
+*.pyc
+*.log
+*.out
+
+# 秘密
+.xiaomi-key
+*key*.txt
+.env
+*credentials*
+
+# 大文件
+*.png
+*.jpg
+*.jpeg
+*.gif
+!.gitkeep

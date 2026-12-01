@@ -1,0 +1,320 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-account
+    model: deepseek-flash
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: office
+    process: compact
+    completion: completed
+    usage: compact
+    developerTools: false
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: compact
+    performanceUsage: compact
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: false
+# QQ 桥（NapCat OneBot v11 -> DSH Agent）
+# 当前是「自由模式」：任何人私聊、任何群消息（不用 @）都会触发。
+# 要收紧：把 respondToGroup 改 false，或把 userAccessMode 改成 allowlist 并填 userIds。
+# NapCat 侧 WS 只绑 127.0.0.1。
+- id: onebot
+  name: dsh-onebot
+  config:
+    transport: forward-ws
+    url: ws://127.0.0.1:3001
+    accessTokenRef: ONEBOT_ACCESS_TOKEN
+    reconnectInterval: 5000
+    requestTimeout: 30000
+    heartbeatTimeout: 120000
+    commandPrefix: ""
+    respondToPrivate: true
+    respondToGroup: true
+    groupMentionOnly: false
+    userAccessMode: disabled
+    userIds: []
+    groupAccessMode: disabled
+    groupIds: []
+# 新会话默认用的 Agent 预设：鲸鱼娘（由 dsh-whale-soul 注册）
+# 普通会话与 QQ 触发的会话都会在创建时解析到这个默认值；
+# 已存在的会话保持它启动时的组合，不受影响。
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: whale-soul
+
+# reload trigger 12:44
+
+# reload trigger 13:23
+
+# reload trigger 14:58 stickers
+
+# reload trigger 15:10 stickers+斗图
+
+# reload trigger 17:07 sunba style
+
+# reload trigger 01:02 inline sticker list
+
+# reload trigger 01:14 image fallback
+
+# reload trigger 01:06 group memory
+
+# reload trigger 01:12 long memory
+
+# reload trigger 01:15 memory prompt
+
+# reload trigger 01:28 tunable memory
+
+# reload trigger 01:40 daily summary
+
+# reload trigger 01:57 summary live
+
+# reload trigger 17:30 bili style
+
+# reload trigger 19:28 bili final
+
+# reload trigger 20:12 smart reply
+
+# reload trigger 20:24 warmer
+
+# reload trigger 20:47 images allowed
+
+# reload trigger 21:20 user profiles
+
+# reload trigger 21:42 memory search
+
+# reload trigger 21:45 label fix
+
+# reload trigger 21:41 fix
+
+# feiyu-memory 覆盖：日记注入预算提到 schema 上限 8000（默认 3000）
+- id: feiyu-memory
+  name: "feiyu-memory"
+  config:
+    dataDir: ""
+    enabled: true
+    includePersona: true
+    budgetTokens: 24000
+    model: ""
+    reasoningEffort: off
+    maxTokens: 900
+    thirdPartyRedaction: true
+    amountThreshold: 100
+    minSalience: 0.15
+    highSim: 0.5
+    recentEntries: 8
+    maxShowPerTurn: 4
+    wanderChance: 0.08
+    offPeakHours: "00:30-08:30"
+    deferToOffPeak: false
+    debugLog: false
+
+# reload trigger 22:40 context80 diary8000
+
+# reload trigger 22:48 context150 summary12h5
+
+# reload trigger 22:55 mention fix
+
+# reload trigger 23:00 reply fallback
+
+# reload trigger 23:05 no newline
+
+# reload trigger 23:35 recognize people
+
+# reload trigger 09:45 per-group density
+
+# reload trigger 13:00 mood system
+
+# reload trigger 13:15 mood tiers
+
+# reload trigger 13:30 split half-life
+
+# reload trigger 14:05
+
+# reload trigger 14:10 qzone tool
+
+# reload trigger 14:35 auto qzone
+
+# reload trigger 00:40 emotion off
+
+# reload trigger 01:00 web tools
+
+# reload trigger 02:20 save stickers
+
+# reload trigger 02:30 sticker pick
+
+# reload trigger 02:45 sticker slugs
+
+# reload trigger 02:55 no battle
+
+# reload trigger 09:52 video prompt
+
+# reload trigger 10:00 json cards
+
+# reload trigger 10:05 json tool
+
+# reload trigger 10:20 video register log
+
+# reload trigger 10:25 schema fix
+
+# dsh-video-understand：显式指定 Python（DSH 进程 PATH 里没有 python，会导致环境准备失败）
+- id: video-understand
+  name: "dsh-video-understand"
+  config:
+    pythonPath: "C:/Users/17604/AppData/Local/Programs/DeepSeek
+      Harness/resources/runtime/primary-runtime/dependencies/python/python.exe"
+
+# reload trigger 10:32 video python path
+
+# reload trigger 10:40 video schema relax
+
+# reload trigger 10:38 no quote
+
+# reload trigger 10:40 quote desc
+
+# reload trigger 01:05 browseLine fix
+
+# reload trigger 01:07 address name
+
+# reload trigger 01:12 session rotate
+
+# reload trigger 01:18 soften name rule
+
+# reload trigger 01:20 no name prefix
+
+# reload trigger 01:28 anti-ai
+
+# reload trigger 01:35 allow profanity
+
+# reload trigger 01:42 remove emotion
+
+# reload trigger 10:45 mute command
+
+# reload trigger 14:15 humanize
+
+# reload trigger 14:30 humanize 2
+
+# reload trigger 14:45 grudge
+
+# reload trigger 14:55 remove grudge
+
+# reload trigger 15:05 no randomness
+
+# reload trigger 15:10 no delay
+
+# reload trigger 14:50 douyin comment
+
+# reload trigger 14:20 yuzu style
+
+# reload trigger 14:30 yuzu plot
+
+# reload trigger 14:35 kaomoji
+
+# reload trigger 14:40 remove kaomoji
+
+# reload trigger 14:45 remove yuzu accent
+
+# 崩溃修复（2026-11-06 / 11-05 / 11-04 三次 host fatal）
+# 原因：inspector 的 source state 超过 source-frame 字节上限（默认 128 KiB），
+# 抛未捕获异常直接带走 host 进程。这是实验性开发工具，日常聊天不需要，直接关掉。
+- id: experimental-inspector
+  name: "@deepseek-ai/dsh-experimental-inspector"
+  disabled: true
+
+# reload trigger 11:25 qzone styles
+
+# reload trigger 12:10 clock+calendar
+
+# reload trigger 12:30 calendar sync
+
+# reload trigger 13:55 memes
+
+# reload trigger 10:10 bili live
+
+# reload trigger 17:05 physiology
+
+# reload trigger 17:20 relations
+
+# reload trigger 17:35 sticker routing
+
+# reload trigger 17:20 vlm tags
+
+# reload trigger 15:10 harvested stickers
+
+# reload trigger 15:40 new stickers
+
+# reload trigger 21:05 sticker menu
+
+# reload trigger 21:15 more stickers
+
+# reload trigger 01:2x image debug
+
+# reload trigger 10:05 image local path
+
+# reload trigger 14:30 persona notes
+
+# reload trigger 01:0x chat style
+
+# reload trigger 01:00 sleep fix
+
+# reload trigger 14:20 vision
+
+# reload trigger 14:30 vision tokens
+
+# reload trigger 14:35 vision debug
+
+# reload trigger 14:40 vision 1600
+
+# reload trigger 15:05 key path
+
+# reload trigger 15:10 key file
+
+# reload trigger 07:25 anti-template
+
+# reload trigger 17:05 bom fix
+
+# reload trigger 17:20 mindsea
+
+# reload trigger 17:55 mindsea live
+
+# reload trigger 18:45 ctx debug
+
+
+# reload trigger 19:05 context up
+
+# reload trigger 19:10 ctx lines debug
+
+# reload trigger 19:05 ctx cap
+
+# reload trigger 19:10 disk debug
+
+# reload trigger 19:15 config bom fix
+
+# reload trigger 00:20 plaintext
+
+# reload trigger 20:15 mindsea merge
+
+# reload trigger 20:30 dedupe inject
+
+# reload trigger 20:35 relevance fix
+
+# reload trigger 21:45 vision v2
+
+# reload trigger 21:43 vision v2 take2
+
+# reload trigger 22:05 lessons
+
+# reload trigger 22:02 lessons v2
+
+# reload trigger 22:04 lessons take2
