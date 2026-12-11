@@ -17,7 +17,7 @@
     "autoQzone":  true,
     "autoQzoneMinHours":  20,
     "saveGroupStickers":  true,
-    "sessionRotateHours":  12,
+    "sessionRotateHours":  1,
     "muteMinutes":  60,
     "autoQzoneDailyCount":  4,
     "autoQzoneMinGapMinutes":  150,

@@ -6,6 +6,7 @@
   config:
     provider: deepseek-account
     model: deepseek-flash
+    reasoningEffort: max
 - id: ui-settings-account
   name: "@deepseek-ai/dsh-client-ui-settings-account"
   config:
@@ -47,8 +48,15 @@
     groupAccessMode: disabled
     groupIds: []
 # 新会话默认用的 Agent 预设：鲸鱼娘（由 dsh-whale-soul 注册）
-# 普通会话与 QQ 触发的会话都会在创建时解析到这个默认值；
-# 已存在的会话保持它启动时的组合，不受影响。
+# 2026-12-08 深夜定位到的真因（此前怀疑 preset/runtime-context 校验，已排除）：
+# dsh-whale-soul 0.3.2 的 persona/session-fence.js 里 sessionAuthorityEntry() 会对
+# 「所有」LLM 请求的 session id 跑 assertId（文件名安全正则，只认 [A-Za-z0-9._-]）。
+# onebot 的会话 id 是 `onebot:<self>:onebot-v11:<chat>:...`（含冒号），于是每条 QQ
+# 会话在发请求前就抛 MemoryError('INVALID_ID','Invalid id')，turn 直接 error，
+# 表现就是「收得到消息、一个字不回」。GUI 会话 id 是 session-<uuid>，所以没事。
+# 修法：sessionAuthorityEntry 不再对宿主会话 id 断言（ledger key 本来就是摘要），
+# 见 node_modules/dsh-whale-soul/src/persona/session-fence.js。此修复需重启 DSH 生效。
+# 之前临时把默认预设退成 standard 做隔离验证，现恢复。
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:
@@ -322,3 +330,6 @@
 # reload trigger 22:02 lessons v2
 
 # reload trigger 22:04 lessons take2
+
+# reload trigger 23:5x whale-soul session-id fence fix
+
